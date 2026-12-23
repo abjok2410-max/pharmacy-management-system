@@ -1,0 +1,51 @@
+TEST PLAN - do these in order on a fresh database. Tick each line.
+
+A. LOGIN AND ACCESS
+[ ] Wrong password 5 times -> account is locked for 15 minutes with a clear message
+[ ] Correct login opens the Dashboard; Log out returns to the login page
+[ ] Open any page URL while logged out -> redirected to login
+[ ] Create a Cashier user. Log in as Cashier: sidebar shows only Dashboard, Medicines, Sales/POS, Customers
+[ ] As Cashier open /modules/users/index.php directly -> 403 page
+[ ] Cashier sees no profit on the Dashboard and no profit column on Sales history
+
+B. SETTINGS AND USERS
+[ ] Save pharmacy name, phone, WhatsApp, address, currency; upload a logo (shows in sidebar and invoice)
+[ ] Upload a .txt or .php renamed to .png -> rejected
+[ ] Change your own password, log out, log in with the new one
+[ ] You cannot disable or demote yourself; the last Super Admin cannot be removed
+[ ] Add a custom role, tick some permissions, assign it to a user, check the sidebar for that user
+
+C. MEDICINES, SUPPLIERS, CUSTOMERS
+[ ] Add 2 categories, 3 medicines (one with image and opening stock)
+[ ] Adding a batch with a past expiry date is rejected; duplicate batch number is rejected
+[ ] Set minimum stock above current stock -> medicine appears under "Low stock only"
+[ ] Add a supplier and 2 customers; duplicate customer phone is rejected
+
+D. PURCHASES AND INVENTORY
+[ ] New purchase with 2 rows, pay half -> stock increases, status Partial, supplier "Amount owed" is correct
+[ ] Record the balance payment -> status Paid, owed becomes 0
+[ ] Buy the same batch number with a different expiry -> rejected, nothing saved
+[ ] Adjust stock (remove 1, with a reason) -> appears in Stock movements; removing more than stock is rejected
+[ ] Add a batch that expires within the near-expiry window -> shows under Near expiry
+[ ] Write off an expired batch -> stock becomes 0 and a movement is logged
+
+E. SALES / POS
+[ ] Search, add 2 medicines, change quantity; quantity cannot exceed stock
+[ ] Discount (amount, then %) and tax change the totals correctly
+[ ] Cash sale with more money received -> change is shown; invoice opens after saving
+[ ] Stock reduced by exactly the sold quantity; earliest-expiry batch used first
+[ ] Credit sale to a customer (pay less than total) -> status Partial/Unpaid, customer balance increases
+[ ] Credit sale without a customer -> blocked
+[ ] Record a payment on that invoice -> balance and customer balance fall
+[ ] Print A4 invoice, print 80mm receipt, open PDF invoice (check numbers match the screen)
+[ ] Open POS in two browser tabs and sell the last units from both -> second sale is refused (not enough stock)
+
+F. DASHBOARD AND REPORTS
+[ ] Dashboard cards match what you did above; chart shows today's sale; 7/30 day buttons work
+[ ] Reports -> Sales by day/week/month totals equal the Sales history totals for the same dates
+[ ] Profit = sales after discount minus cost (check one sale by hand)
+[ ] Best-selling, Purchases, Stock, Expiry, Payments tabs show data; Export CSV opens in Excel; Print works
+
+G. BEFORE GOING LIVE
+[ ] install.php is deleted
+[ ] APP_DEBUG is false, HTTPS is on, database backup tested

@@ -1,0 +1,8 @@
+
+# Protect database credentials
+/db.php
+
+# Ignore temporary and sensitive files
+.env
+*.log
+.DS_Store
