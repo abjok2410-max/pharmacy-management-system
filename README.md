@@ -82,3 +82,17 @@ Moshi, Kilimanjaro, Tanzania
 ## Project Status
 
 Personal portfolio project. Development and improvements are ongoing.
+
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Inventory
+![Inventory](screenshots/inventory.png)
+
+### Sales
+![Sales](screenshots/sales.png)
+
+### Reports
+![Reports](screenshots/reports.png)
