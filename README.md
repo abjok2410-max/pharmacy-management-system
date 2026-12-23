@@ -67,6 +67,20 @@ The database schema is available in:
 
 The system uses MySQL with InnoDB tables and foreign key relationships.
 
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Inventory
+![Inventory](screenshots/inventory.png)
+
+### Sales
+![Sales](screenshots/sales.png)
+
+### Reports
+![Reports](screenshots/reports.png)
+
 ## Developer
 
 **Abraham John Kombe**
@@ -83,16 +97,3 @@ Moshi, Kilimanjaro, Tanzania
 
 Personal portfolio project. Development and improvements are ongoing.
 
-## Screenshots
-
-### Dashboard
-![Dashboard](screenshots/dashboard.png)
-
-### Inventory
-![Inventory](screenshots/inventory.png)
-
-### Sales
-![Sales](screenshots/sales.png)
-
-### Reports
-![Reports](screenshots/reports.png)
