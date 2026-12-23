@@ -1,6 +1,6 @@
 
 # Protect database credentials
-/db.php
+/config/db.php
 
 # Ignore temporary and sensitive files
 .env
